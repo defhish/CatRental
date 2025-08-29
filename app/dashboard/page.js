@@ -4,6 +4,10 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { db } from '@/lib/firebaseClient';
 import { collection, getDocs, getCountFromServer, limit, orderBy, query, where, Timestamp } from 'firebase/firestore';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Plus, Eye, TrendingUp, BarChart3 } from 'lucide-react';
 
 export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
@@ -62,70 +66,101 @@ export default function DashboardPage() {
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-6">
             <h1 className="text-2xl md:text-3xl font-bold">Dashboard</h1>
-            <nav className="hidden md:flex items-center gap-4 text-sm text-zinc-600 dark:text-zinc-400">
-              <Link href="/properties" className="hover:text-foreground transition">Assets</Link>
+            <nav className="hidden md:flex items-center gap-4 text-sm text-muted-foreground">
+              <Link href="/properties" className="hover:text-foreground transition">Equipment</Link>
               <Link href="/rentals" className="hover:text-foreground transition">Rentals</Link>
               <Link href="/tenants" className="hover:text-foreground transition">Customers</Link>
               <Link href="/forecast" className="hover:text-foreground transition">Forecast</Link>
               <Link href="/insights" className="hover:text-foreground transition">Insights</Link>
             </nav>
           </div>
-          
         </div>
         
-          {/* KPI cards */}
-          <div className="grid gap-4 md:grid-cols-4">
-            <div className="rounded-lg border border-foreground/10 p-5">
-              <div className="text-xs text-zinc-500">Assets rented now</div>
+        {/* KPI cards */}
+        <div className="grid gap-4 md:grid-cols-4 mb-8">
+          <Card>
+            <CardContent className="p-5">
+              <div className="text-xs text-muted-foreground">Equipment rented now</div>
               <div className="mt-1 text-2xl font-semibold">{loading ? '…' : kpis.rented}</div>
-            </div>
-            <div className="rounded-lg border border-foreground/10 p-5">
-              <div className="text-xs text-zinc-500">Utilization rate</div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="p-5">
+              <div className="text-xs text-muted-foreground">Utilization rate</div>
               <div className="mt-1 text-2xl font-semibold">{loading ? '…' : `${kpis.utilization}%`}</div>
-            </div>
-            <div className="rounded-lg border border-foreground/10 p-5">
-              <div className="text-xs text-zinc-500">Predicted demand (30d)</div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="p-5">
+              <div className="text-xs text-muted-foreground">Predicted demand (30d)</div>
               <div className="mt-1 text-2xl font-semibold">{loading ? '…' : kpis.demand30d}</div>
-            </div>
-            <div className="rounded-lg border border-foreground/10 p-5">
-              <div className="text-xs text-zinc-500">Idle assets flagged</div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="p-5">
+              <div className="text-xs text-muted-foreground">Idle equipment flagged</div>
               <div className="mt-1 text-2xl font-semibold">{loading ? '…' : kpis.idleFlagged}</div>
-            </div>
-          </div>
+            </CardContent>
+          </Card>
+        </div>
 
-          {/* Recent activity & Quick actions */}
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            <div className="md:col-span-2 rounded-lg border border-foreground/10 p-5">
-              <h2 className="font-semibold">Recent activity</h2>
-              <ul className="mt-3 space-y-3 text-sm text-zinc-600 dark:text-zinc-400">
+        {/* Recent activity & Quick actions */}
+        <div className="grid gap-6 md:grid-cols-3 mb-8">
+          <Card className="md:col-span-2">
+            <CardHeader>
+              <CardTitle>Recent Activity</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3 text-sm text-muted-foreground">
                 {loading && <li>Loading…</li>}
                 {!loading && activity.length === 0 && <li>No activity yet.</li>}
                 {!loading && activity.map(ev => (
                   <li key={ev.id} className="flex items-center justify-between">
                     <span>
-                      Asset {ev.assetId} • +{ev.runtimeDeltaMinutes || 0}m run, +{ev.idleDeltaMinutes || 0}m idle
+                      Equipment {ev.assetId} • +{ev.runtimeDeltaMinutes || 0}m run, +{ev.idleDeltaMinutes || 0}m idle
                     </span>
-                    <span className="text-xs text-zinc-500">{ev.ts?.toDate ? ev.ts.toDate().toLocaleString() : ''}</span>
+                    <span className="text-xs text-muted-foreground">{ev.ts?.toDate ? ev.ts.toDate().toLocaleString() : ''}</span>
                   </li>
                 ))}
               </ul>
-            </div>
-            <div className="rounded-lg border border-foreground/10 p-5">
-              <h2 className="font-semibold">Quick actions</h2>
-              <div className="mt-3 flex flex-col gap-2">
-                <button className="inline-flex items-center justify-center rounded-md bg-foreground text-background px-4 py-2 text-sm font-medium hover:opacity-90 transition" type="button">Add asset</button>
-                <button className="inline-flex items-center justify-center rounded-md border border-foreground/20 px-4 py-2 text-sm hover:bg-foreground/5 transition" type="button">Create rental</button>
-                <button className="inline-flex items-center justify-center rounded-md border border-foreground/20 px-4 py-2 text-sm hover:bg-foreground/5 transition" type="button">View demand forecast</button>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>Quick Actions</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="flex flex-col gap-2">
+                <Button className="inline-flex items-center gap-2">
+                  <Plus className="h-4 w-4" />
+                  Add equipment
+                </Button>
+                <Button variant="outline" className="inline-flex items-center gap-2">
+                  <Eye className="h-4 w-4" />
+                  Create rental
+                </Button>
+                <Button variant="outline" className="inline-flex items-center gap-2">
+                  <TrendingUp className="h-4 w-4" />
+                  View demand forecast
+                </Button>
               </div>
-            </div>
-          </div>
+            </CardContent>
+          </Card>
+        </div>
 
-          {/* Forecast snapshot */}
-          <div className="mt-8 rounded-lg border border-foreground/10 p-5">
-            <h2 className="font-semibold">Forecast snapshot</h2>
-            <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">30‑day demand forecast and utilization heatmap will appear here.</p>
-          </div>
-        
+        {/* Forecast snapshot */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Forecast Snapshot</CardTitle>
+            <CardDescription>30‑day demand forecast and utilization heatmap will appear here.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="flex items-center justify-center py-8 text-muted-foreground">
+              <BarChart3 className="h-8 w-8 mr-2" />
+              <span>Forecast data coming soon...</span>
+            </div>
+          </CardContent>
+        </Card>
       </section>
     </main>
   );

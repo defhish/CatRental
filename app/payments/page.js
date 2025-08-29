@@ -1,4 +1,7 @@
 import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { CreditCard, DollarSign } from 'lucide-react';
 
 export default function PaymentsPage() {
   return (
@@ -8,13 +11,24 @@ export default function PaymentsPage() {
           <h1 className="text-2xl md:text-3xl font-bold">Payments</h1>
         </div>
         
-          <div className="rounded-lg border border-foreground/10 p-6">
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">No payments yet. Record rental charges and track outstanding invoices.</p>
-            <div className="mt-4">
-              <button className="inline-flex items-center justify-center rounded-md bg-foreground text-background px-4 py-2 text-sm font-medium hover:opacity-90 transition" type="button">Record payment</button>
+        <Card>
+          <CardHeader>
+            <CardTitle>Payment Management</CardTitle>
+            <CardDescription>Record rental charges and track outstanding invoices</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="text-center py-8 text-muted-foreground">
+              <CreditCard className="h-8 w-8 mx-auto mb-2 opacity-50" />
+              <p className="text-sm">No payments yet.</p>
             </div>
-          </div>
-        
+            <div className="flex justify-center">
+              <Button className="inline-flex items-center gap-2">
+                <DollarSign className="h-4 w-4" />
+                Record payment
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
       </section>
     </main>
   );

@@ -1,4 +1,7 @@
 import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { BarChart3, Download } from 'lucide-react';
 
 export default function InsightsPage() {
   return (
@@ -8,14 +11,24 @@ export default function InsightsPage() {
           <h1 className="text-2xl md:text-3xl font-bold">Insights</h1>
         </div>
         
-          <div className="rounded-lg border border-foreground/10 p-6">
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">View under‑utilized assets, suggested redeployments, and profitability by asset class.</p>
-            <div className="mt-4 flex gap-2">
-              <button className="inline-flex items-center justify-center rounded-md bg-foreground text-background px-4 py-2 text-sm font-medium hover:opacity-90 transition" type="button">View utilization</button>
-              <button className="inline-flex items-center justify-center rounded-md border border-foreground/20 px-4 py-2 text-sm hover:bg-foreground/5 transition" type="button">Download report</button>
+        <Card>
+          <CardHeader>
+            <CardTitle>Business Insights</CardTitle>
+            <CardDescription>View under‑utilized assets, suggested redeployments, and profitability by asset class.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="flex gap-3">
+              <Button className="inline-flex items-center gap-2">
+                <BarChart3 className="h-4 w-4" />
+                View utilization
+              </Button>
+              <Button variant="outline" className="inline-flex items-center gap-2">
+                <Download className="h-4 w-4" />
+                Download report
+              </Button>
             </div>
-          </div>
-        
+          </CardContent>
+        </Card>
       </section>
     </main>
   );

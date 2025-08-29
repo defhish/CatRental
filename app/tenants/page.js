@@ -4,6 +4,11 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { db } from '@/lib/firebaseClient';
 import { collection, getDocs, orderBy, query, where, Timestamp } from 'firebase/firestore';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { AlertCircle, Plus, Users } from 'lucide-react';
 
 export default function TenantsPage() {
   const [loading, setLoading] = useState(true);
@@ -55,36 +60,62 @@ export default function TenantsPage() {
         </div>
 
         {error && (
-          <div className="mb-6 rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-600 dark:text-red-400">{error}</div>
+          <Alert className="mb-6 border-red-500/40 bg-red-500/10">
+            <AlertCircle className="h-4 w-4 text-red-600 dark:text-red-400" />
+            <AlertDescription className="text-red-600 dark:text-red-400">
+              {error}
+            </AlertDescription>
+          </Alert>
         )}
 
         {/* Top customers by rentals (last 30 days) */}
-        <div className="rounded-lg border border-foreground/10 p-6">
-          <h2 className="font-semibold">Top customers by rentals (last 30 days)</h2>
-          <div className="mt-4 space-y-3">
-            {loading && <div className="text-sm text-zinc-600 dark:text-zinc-400">Loading…</div>}
-            {!loading && series.length === 0 && (
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">No recent rentals found.</p>
-            )}
-            {!loading && series.map(row => (
-              <div key={row.customerId} className="grid grid-cols-[220px_1fr_auto] items-center gap-3">
-                <div className="truncate text-sm" title={row.name}>{row.name}</div>
-                <div className="h-3 rounded bg-foreground/10">
-                  <div className="h-3 rounded bg-foreground" style={{ width: maxCount ? `${Math.max(4, (row.count / maxCount) * 100)}%` : '0%' }} />
+        <Card className="mb-6">
+          <CardHeader>
+            <CardTitle>Top Customers by Rentals</CardTitle>
+            <CardDescription>Most active customers in the last 30 days</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {loading && (
+                <div className="text-center py-8">
+                  <div className="text-sm text-muted-foreground">Loading…</div>
                 </div>
-                <div className="text-sm tabular-nums">{row.count}</div>
-              </div>
-            ))}
-          </div>
-        </div>
+              )}
+              {!loading && series.length === 0 && (
+                <div className="text-center py-8 text-muted-foreground">
+                  <Users className="h-8 w-8 mx-auto mb-2 opacity-50" />
+                  <p className="text-sm">No recent rentals found.</p>
+                </div>
+              )}
+              {!loading && series.map(row => (
+                <div key={row.customerId} className="grid grid-cols-[220px_1fr_auto] items-center gap-3">
+                  <div className="truncate text-sm font-medium" title={row.name}>{row.name}</div>
+                  <div className="h-3 rounded bg-muted">
+                    <div 
+                      className="h-3 rounded bg-primary transition-all duration-300" 
+                      style={{ width: maxCount ? `${Math.max(4, (row.count / maxCount) * 100)}%` : '0%' }} 
+                    />
+                  </div>
+                  <Badge variant="outline" className="tabular-nums">{row.count}</Badge>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Quick actions */}
-        <div className="mt-6 rounded-lg border border-foreground/10 p-6">
-          <h2 className="font-semibold">Quick actions</h2>
-          <div className="mt-3">
-            <button className="inline-flex items-center justify-center rounded-md bg-foreground text-background px-4 py-2 text-sm font-medium hover:opacity-90 transition" type="button">Add customer</button>
-          </div>
-        </div>
+        <Card>
+          <CardHeader>
+            <CardTitle>Quick Actions</CardTitle>
+            <CardDescription>Manage your customer relationships</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button className="inline-flex items-center gap-2">
+              <Plus className="h-4 w-4" />
+              Add customer
+            </Button>
+          </CardContent>
+        </Card>
       </section>
     </main>
   );
