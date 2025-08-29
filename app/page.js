@@ -29,9 +29,6 @@ export default function HomePage() {
                 <Link href="/about">Learn more</Link>
               </Button>
             </div>
-            <p className="mt-3 text-xs text-muted-foreground">
-              No credit card required. Free to start.
-            </p>
           </div>
 
           {/* Feature preview */}
