@@ -9,7 +9,9 @@ export default function AboutPage() {
         <div className="mb-8 text-center">
           <Badge variant="secondary" className="mb-4">CATERPILLAR Dealer Network</Badge>
           <h1 className="text-2xl md:text-3xl font-bold">About CATERPILLAR</h1>
-          <p className="mt-2 text-muted-foreground">World's leading manufacturer of construction and mining equipment</p>
+          <p className="mt-2 text-muted-foreground">
+            World&apos;s leading manufacturer of construction and mining equipment
+          </p>
         </div>
         
         <div className="grid gap-6 md:grid-cols-3 mb-12">
@@ -79,8 +81,8 @@ export default function AboutPage() {
             </CardHeader>
             <CardContent>
               <CardDescription>
-                For over 95 years, CATERPILLAR has been at the forefront of equipment 
-                innovation. From the first track-type tractor to today's autonomous 
+                For around 100 years, CATERPILLAR has been at the forefront of equipment 
+                innovation. From the first track-type tractor to today&apos;s autonomous 
                 mining trucks and connected job sites, we continue to push boundaries 
                 in construction and mining technology.
               </CardDescription>
@@ -119,9 +121,9 @@ export default function AboutPage() {
               <div>
                 <h4 className="font-semibold mb-2">Sustainability Focus</h4>
                 <p className="text-sm text-muted-foreground">
-                  We're committed to reducing environmental impact through cleaner 
-                  engines, alternative fuels, and sustainable manufacturing practices.
-                </p>
+                We&apos;re committed to reducing environmental impact through cleaner 
+                engines, alternative fuels, and sustainable manufacturing practices.
+              </p>
               </div>
             </div>
           </CardContent>
